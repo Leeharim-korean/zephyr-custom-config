@@ -1,0 +1,10 @@
+/*
+ * DTS overlay for FVP_MPS2_Cortex-M33
+ * Remaps SRAM from 0x38000000 (AN521 secure alias) to 0x20000000 (FVP actual SRAM)
+ */
+
+	&ssram2_3 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x70000000 DT_SIZE_M(8)>;
+		zephyr,memory-region = "SSRAM2_3";
+	};
